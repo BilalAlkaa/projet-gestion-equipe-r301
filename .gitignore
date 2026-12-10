@@ -1,0 +1,9 @@
+# Fichiers d'IDE / système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Config locale BDD (à adapter selon votre nom de fichier)
+config.local.php
+.env
