@@ -1,0 +1,220 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #1f2937;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* En-tête et navigation */
+.site-header {
+    background-color: #161b22;
+    color: #ffffff;
+    border-bottom: 3px solid #ea580c;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-badge {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.brand h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.main-nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.main-nav a:hover {
+    background-color: #212832;
+    color: #ffffff;
+}
+
+.main-nav a.active {
+    background-color: #ea580c;
+    color: #ffffff;
+}
+
+.main-nav a.nav-logout {
+    color: #fca5a5;
+    margin-left: 4px;
+}
+
+.main-nav a.nav-logout:hover {
+    background-color: rgba(239, 68, 68, 0.14);
+    color: #fecaca;
+}
+
+/* Contenu principal */
+.container {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+    flex: 1;
+}
+
+.welcome-banner {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #ffffff;
+    padding: 28px 32px;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    margin-bottom: 32px;
+    border-left: 5px solid #ea580c;
+}
+
+.eyebrow {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fdba74;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.welcome-banner h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    font-size: 0.98rem;
+}
+
+.section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #5b6575;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 16px;
+}
+
+/* Grille de cartes */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.action-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    border-color: #ea580c;
+}
+
+.card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: #fff7ed;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.action-card h4 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.action-card p {
+    font-size: 0.92rem;
+    color: #5b6575;
+    flex: 1;
+}
+
+.card-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ea580c;
+    margin-top: 4px;
+}
+
+.action-card:hover .card-link {
+    color: #c2410c;
+}
+
+/* Pied de page */
+.site-footer {
+    text-align: center;
+    padding: 18px 24px;
+    font-size: 0.85rem;
+    color: #5b6575;
+    border-top: 1px solid #e2e8f0;
+    background-color: #ffffff;
+}
+
+/* Adaptation mobile */
+@media (max-width: 640px) {
+    .welcome-banner {
+        padding: 22px 20px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 1.45rem;
+    }
+}
