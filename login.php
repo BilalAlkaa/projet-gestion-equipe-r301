@@ -2,19 +2,19 @@
 session_start();
 require_once __DIR__ . '/dao/utilisateur_dao.php';
 
-if (isset($_SESSION['user_id']) && !empty($_SESSION['user_id'])) {
+if (isset($_SESSION['user_id'])) {
     header('Location: index.php');
     exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $identifiant = '';
-    if (!empty($_POST['identifiant'])) {
+    if (isset($_POST['identifiant'])) {
         $identifiant = $_POST['identifiant'];
     }
 
     $mdp = '';
-    if (!empty($_POST['mdp'])) {
+    if (isset($_POST['mdp'])) {
         $mdp = $_POST['mdp'];
     }
 
@@ -42,19 +42,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $erreur = '';
-if (!empty($_SESSION['login_erreur'])) {
+if (isset($_SESSION['login_erreur'])) {
     $erreur = $_SESSION['login_erreur'];
     unset($_SESSION['login_erreur']);
 }
 
 $succes = '';
-if (!empty($_SESSION['login_succes'])) {
+if (isset($_SESSION['login_succes'])) {
     $succes = $_SESSION['login_succes'];
     unset($_SESSION['login_succes']);
 }
 
 $ancienIdentifiant = '';
-if (!empty($_SESSION['login_identifiant'])) {
+if (isset($_SESSION['login_identifiant'])) {
     $ancienIdentifiant = $_SESSION['login_identifiant'];
     unset($_SESSION['login_identifiant']);
 }
