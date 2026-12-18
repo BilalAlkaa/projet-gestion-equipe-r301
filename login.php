@@ -7,7 +7,7 @@ if (isset($_SESSION['user_id'])) {
     exit;
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {  //Vérifie que l'utilisateur a bien cliquer sur "se connecter"
     $identifiant = '';
     if (isset($_POST['identifiant'])) {
         $identifiant = $_POST['identifiant'];
@@ -108,6 +108,9 @@ if (isset($_SESSION['login_identifiant'])) {
                 <div class="auth-footer-link">
                     <p>Si vous n'avez pas de compte, veuillez en créer un :</p>
                     <a class="btn-secondary-link" href="register.php">Créer un compte</a>
+
+                    <p>Si vous avez oublié votre mot de passe, cliquez ci-dessous :</p>
+                    <a class="btn-secondary-link" href="mdpOublier.php">Mot de passe oublié</a>
                 </div>
             </div>
         </section>
