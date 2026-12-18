@@ -2,7 +2,7 @@
 
 // Charge le fichier de connexion à la base de données une seule fois.
 // __DIR__ garantit un chemin fiable quel que soit le script qui inclut ce DAO.
-require_once __DIR__ . '/../Config/connexion.php';
+require_once __DIR__ . '/../Config/Connexion.php';
 
 /**
  * Recherche un utilisateur en base à partir de son identifiant.
@@ -17,7 +17,7 @@ function trouverUtilisateurParIdentifiant(string $identifiant): ?array
 
     // Prépare la requête avec un paramètre nommé (:identifiant) pour éviter l'injection SQL.
     $stmt = $pdo->prepare(
-        'SELECT id_utilisateur, identifiant, mdp FROM Utilisateur WHERE identifiant = :identifiant'
+        'SELECT id_utilisateur, identifiant, mdp FROM utilisateur WHERE identifiant = :identifiant'
     );
 
     // Exécute la requête en liant la valeur de $identifiant au paramètre nommé.
@@ -26,7 +26,7 @@ function trouverUtilisateurParIdentifiant(string $identifiant): ?array
     // Récupère la première ligne correspondante (ou false si aucun résultat).
     $user = $stmt->fetch();
 
-    // Retourne le tableau utilisateur si trouvé, sinon null (cohérent avec le type de retour ?array).
+    // Renvoie $user s'il est considéré comme vrai (parce que fetch renvoie un boolean) sinon renvie null
     return $user ?: null;
 }
 
@@ -47,7 +47,7 @@ function creerUtilisateur(string $identifiant, string $mdpClair): bool
 
     // Prépare l'insertion dans la table Utilisateur avec des paramètres nommés.
     $stmt = $pdo->prepare(
-        'INSERT INTO Utilisateur (identifiant, mdp) VALUES (:identifiant, :mdp)'
+        'INSERT INTO utilisateur (identifiant, mdp) VALUES (:identifiant, :mdp)'
     );
 
     // Exécute l'insertion avec l'identifiant et le hash du mot de passe.
@@ -55,4 +55,44 @@ function creerUtilisateur(string $identifiant, string $mdpClair): bool
         'identifiant' => $identifiant,
         'mdp'         => $hash,
     ]);
+}
+
+/**
+ * Supprime un utilisateur
+ *
+ * @param string $identifiant Identifiant unique de l'utilisateur.
+ * @return bool True si au moins une ligne a été supprimée, false sinon.
+ */
+function supprimerUtilisateur(string $identifiant): bool {
+    $pdo = getPDO();
+
+    $stmt = $pdo->prepare( 'DELETE FROM utilisateur WHERE identifiant = :identifiant');
+
+    $stmt->execute([
+        'identifiant' => $identifiant
+    ]);
+    return $stmt->rowCount() > 0;
+}
+
+/**
+ * Modifie le mot de passe de l'utilisateur
+ *
+ * @param string $identifiant Identifiant unique de l'utilisateur.
+ * @param string $nouveauMdp le mot de passe qui va remplacer le mdp actuel.
+ * @return bool True si au moins une ligne a été modfié, false sinon.
+ */
+function modifierMotDePasse(string $identifiant,String $nouveauMdp): bool {
+
+    $pdo = getPDO();
+
+    $hash = password_hash($nouveauMdp, PASSWORD_DEFAULT);
+
+    $stmt = $pdo->prepare('UPDATE utilisateur SET mdp = :nouveauMdp WHERE identifiant = :identifiant');
+
+    $stmt->execute([
+        'identifiant' => $identifiant,
+        'nouveauMdp' => $hash
+    ]);
+    return $stmt->rowCount() > 0;
+
 }

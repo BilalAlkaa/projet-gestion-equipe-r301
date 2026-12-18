@@ -171,7 +171,7 @@ body {
     transform: translateY(1px);
 }
 
-/* Bas de carte / lien secondaire */
+/* Bas de carte / liens secondaires */
 .auth-footer-link {
     margin-top: 22px;
     padding-top: 18px;
@@ -187,7 +187,8 @@ body {
 
 .btn-secondary-link {
     display: inline-block;
-    padding: 9px 14px;
+    padding: 10px 18px;      /* un peu plus d'air à l'intérieur du bouton */
+    margin-bottom: 18px;     /* espace entre le bouton et le texte en dessous */
     font-size: 0.9rem;
     font-weight: 600;
     color: #ea580c;
@@ -201,6 +202,11 @@ body {
 .btn-secondary-link:hover {
     background-color: #ffedd5;
     border-color: #ea580c;
+}
+
+/* Évite une marge basse inutile sur le tout dernier bouton du bloc */
+.auth-footer-link .btn-secondary-link:last-of-type {
+    margin-bottom: 0;
 }
 
 /* Pied de page */

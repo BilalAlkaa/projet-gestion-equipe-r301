@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/auth_check.php';
 
 $identifiant = '';
-if (!empty($_SESSION['identifiant'])) {
+if (isset($_SESSION['identifiant'])) {
     $identifiant = $_SESSION['identifiant'];
 }
 ?>
@@ -23,7 +23,7 @@ if (!empty($_SESSION['identifiant'])) {
             </div>
             <nav class="main-nav">
                 <a href="index.php" class="active">Accueil</a>
-                <a href="joueurs.php">Joueurs</a>
+                <a href="indexjoueur.php">Joueurs</a>
                 <a href="rencontres.php">Matchs</a>
                 <a href="feuille_match.php">Feuilles de match</a>
                 <a href="statistiques.php">Statistiques</a>
@@ -44,7 +44,7 @@ if (!empty($_SESSION['identifiant'])) {
         <section aria-label="Actions principales">
             <h3 class="section-title">Accès rapide</h3>
             <div class="cards-grid">
-                <a href="joueurs.php" class="action-card">
+                <a href="indexjoueur.php" class="action-card">
                     <span class="card-icon" aria-hidden="true">👥</span>
                     <h4>Joueurs</h4>
                     <p>Gérer l'effectif, les profils et les évaluations des joueurs.</p>

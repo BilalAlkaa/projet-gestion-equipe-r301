@@ -45,8 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $mdpHache = password_hash($mdp, PASSWORD_DEFAULT);
-    $ok = creerUtilisateur($identifiant, $mdpHache);
+    $ok = creerUtilisateur($identifiant, $mdp);
 
     if ($ok) {
         $_SESSION['login_succes'] = 'Compte créé avec succès. Vous pouvez vous connecter.';
